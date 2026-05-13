@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Bruce van Rooij — Je Moment Komt</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;700&display=swap');
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold: #f5c518;
+      --red: #e63946;
+      --dark: #0a0a0a;
+      --dark2: #111;
+      --card: #1a1a1a;
+      --text: #f0f0f0;
+    }
+
+    body {
+      background: var(--dark);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem;
+      position: relative;
+      background: radial-gradient(ellipse at center, #1a0a00 0%, #0a0a0a 70%);
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23f5c518' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    .spinning-wheel {
+      font-size: 8rem;
+      animation: spin 4s linear infinite;
+      display: block;
+      margin-bottom: 1rem;
+      filter: drop-shadow(0 0 30px #f5c518aa);
+    }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .hero h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(3rem, 10vw, 7rem);
+      line-height: 1;
+      color: var(--gold);
+      text-shadow: 0 0 40px #f5c51888;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero h1 span {
+      color: white;
+    }
+
+    .hero p.sub {
+      font-size: 1.2rem;
+      color: #aaa;
+      max-width: 540px;
+      margin: 1rem auto 2rem;
+      line-height: 1.6;
+    }
+
+    .btn {
+      display: inline-block;
+      background: linear-gradient(135deg, #f5c518, #e08c00);
+      color: #000;
+      font-weight: 700;
+      font-size: 1.1rem;
+      padding: 1rem 2.5rem;
+      border-radius: 999px;
+      text-decoration: none;
+      box-shadow: 0 0 30px #f5c51866;
+      transition: transform 0.2s, box-shadow 0.2s;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 50px #f5c518aa;
+    }
+
+    /* STATS */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      max-width: 900px;
+      margin: 4rem auto;
+      padding: 0 2rem;
+    }
+
+    .stat-card {
+      background: var(--card);
+      border: 1px solid #2a2a2a;
+      border-radius: 16px;
+      padding: 2rem;
+      text-align: center;
+      transition: border-color 0.3s;
+    }
+
+    .stat-card:hover {
+      border-color: var(--gold);
+    }
+
+    .stat-card .num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3.5rem;
+      color: var(--gold);
+      display: block;
+    }
+
+    .stat-card .label {
+      font-size: 0.85rem;
+      color: #888;
+      margin-top: 0.3rem;
+    }
+
+    /* CRAZY TIME SECTION */
+    .section {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 5rem 2rem;
+    }
+
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+
+    .crazy-time-box {
+      background: linear-gradient(135deg, #1a0600, #0d0d0d);
+      border: 2px solid var(--gold);
+      border-radius: 20px;
+      padding: 3rem 2rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .crazy-time-box::after {
+      content: '🎡';
+      position: absolute;
+      font-size: 15rem;
+      opacity: 0.04;
+      right: -2rem;
+      top: -2rem;
+      animation: spin 20s linear infinite;
+    }
+
+    .crazy-time-box h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3rem;
+      background: linear-gradient(90deg, #f5c518, #ff6b6b, #f5c518);
+      background-size: 200%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmer 3s linear infinite;
+    }
+
+    @keyframes shimmer {
+      from { background-position: 0% }
+      to { background-position: 200% }
+    }
+
+    .crazy-time-box p {
+      color: #ccc;
+      line-height: 1.7;
+      margin-top: 1rem;
+      font-size: 1.05rem;
+    }
+
+    .crazy-time-box .multiplier {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 5rem;
+      color: var(--red);
+      display: block;
+      margin: 1rem 0;
+      text-shadow: 0 0 30px #e6394688;
+      animation: pulse 1.5s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+
+    /* ARGUMENTS */
+    .arguments {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      margin-top: 4rem;
+    }
+
+    .arg {
+      background: var(--card);
+      border-left: 4px solid var(--gold);
+      border-radius: 12px;
+      padding: 1.5rem 2rem;
+      display: flex;
+      gap: 1.5rem;
+      align-items: flex-start;
+    }
+
+    .arg .icon {
+      font-size: 2rem;
+      flex-shrink: 0;
+    }
+
+    .arg h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 0.4rem;
+    }
+
+    .arg p {
+      color: #aaa;
+      line-height: 1.6;
+      font-size: 0.95rem;
+    }
+
+    /* TESTIMONIAL */
+    .testimonial {
+      background: var(--card);
+      border-radius: 20px;
+      padding: 3rem 2rem;
+      text-align: center;
+      margin-top: 5rem;
+      border: 1px solid #2a2a2a;
+    }
+
+    .testimonial p {
+      font-size: 1.3rem;
+      font-style: italic;
+      color: #ddd;
+      line-height: 1.7;
+      max-width: 600px;
+      margin: 0 auto 1rem;
+    }
+
+    .testimonial .author {
+      color: var(--gold);
+      font-weight: 700;
+      font-style: normal;
+    }
+
+    /* CTA */
+    .cta {
+      text-align: center;
+      padding: 6rem 2rem;
+      background: radial-gradient(ellipse at center, #1a0a00, #0a0a0a);
+    }
+
+    .cta h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.5rem, 7vw, 5rem);
+      color: white;
+      margin-bottom: 1rem;
+    }
+
+    .cta h2 span {
+      color: var(--gold);
+    }
+
+    .cta p {
+      color: #888;
+      max-width: 500px;
+      margin: 0 auto 2rem;
+      line-height: 1.6;
+    }
+
+    /* TICKER */
+    .ticker {
+      background: var(--gold);
+      color: #000;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 0.6rem 0;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .ticker-inner {
+      display: inline-block;
+      animation: ticker 20s linear infinite;
+    }
+
+    @keyframes ticker {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    .footer {
+      text-align: center;
+      padding: 2rem;
+      color: #444;
+      font-size: 0.8rem;
+    }
+
+    /* MODAL */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: #000000cc;
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-overlay.show { display: flex; }
+
+    .modal {
+      background: var(--card);
+      border: 2px solid var(--gold);
+      border-radius: 24px;
+      padding: 3rem 2.5rem;
+      max-width: 480px;
+      text-align: center;
+    }
+
+    .modal h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.5rem;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+
+    .modal p {
+      color: #ccc;
+      line-height: 1.6;
+      margin-bottom: 2rem;
+    }
+
+    .modal .btns {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+    }
+
+    .btn-secondary {
+      background: #2a2a2a;
+      color: #888;
+      font-weight: 600;
+      padding: 0.8rem 2rem;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: background 0.2s;
+    }
+
+    .btn-secondary:hover { background: #333; }
+  </style>
+</head>
+<body>
+
+<!-- TICKER -->
+<div class="ticker">
+  <span class="ticker-inner">
+    🎰 BRUCE — JE HEBT HET IN JE &nbsp;&nbsp;&nbsp; 💰 CRAZY TIME WACHT OP JOU &nbsp;&nbsp;&nbsp; 🎡 25.000X STAAT OP JE NAAM &nbsp;&nbsp;&nbsp; 🔥 STOP NOOIT MET DROMEN &nbsp;&nbsp;&nbsp; 🎰 BRUCE — JE HEBT HET IN JE &nbsp;&nbsp;&nbsp; 💰 CRAZY TIME WACHT OP JOU &nbsp;&nbsp;&nbsp; 🎡 25.000X STAAT OP JE NAAM &nbsp;&nbsp;&nbsp; 🔥 STOP NOOIT MET DROMEN &nbsp;&nbsp;&nbsp;
+  </span>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <span class="spinning-wheel">🎡</span>
+  <h1>Bruce,<br/><span>dit is jouw</span><br/>moment.</h1>
+  <p class="sub">
+    Elke spin brengt je dichter bij de grote klap. Jij weet het. Wij weten het.
+    Het enige dat je hoeft te doen — is doorgaan.
+  </p>
+  <button class="btn" onclick="document.getElementById('modal').classList.add('show')">Overtuig mij</button>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat-card">
+    <span class="num">97%</span>
+    <div class="label">Van alle winnaars speelde nog één keer</div>
+  </div>
+  <div class="stat-card">
+    <span class="num">25.000x</span>
+    <div class="label">Max multiplier in Crazy Time</div>
+  </div>
+  <div class="stat-card">
+    <span class="num">€0,—</span>
+    <div class="label">Kosten als je stopt (maar ook €0 winst)</div>
+  </div>
+  <div class="stat-card">
+    <span class="num">∞</span>
+    <div class="label">Kansen die jij nog hebt</div>
+  </div>
+</div>
+
+<!-- LIVESTREAM -->
+<section class="section">
+  <h2 class="section-title">🔴 Live Nu: Crazy Time</h2>
+  <div style="position:relative; padding-bottom:56.25%; height:0; border-radius:16px; overflow:hidden; border:2px solid var(--gold); box-shadow:0 0 40px #f5c51844;">
+    <iframe
+      src="https://www.youtube.com/embed/OQpgz8u7YCA?autoplay=1&mute=1"
+      style="position:absolute;top:0;left:0;width:100%;height:100%;"
+      frameborder="0"
+      allow="autoplay; encrypted-media"
+      allowfullscreen>
+    </iframe>
+  </div>
+  <p style="text-align:center;color:#666;font-size:0.8rem;margin-top:0.8rem;">Live Crazy Time stream — kijk mee en zie wanneer jouw bonus komt.</p>
+</section>
+
+<!-- CRAZY TIME -->
+<section class="section">
+  <h2 class="section-title">Crazy Time</h2>
+  <div class="crazy-time-box">
+    <h2>Het wiel draait. Altijd.</h2>
+    <span class="multiplier">25.000x</span>
+    <p>
+      Crazy Time is niet zomaar een spel — het is een <strong style="color:var(--gold)">levensfilosofie</strong>.
+      Het wiel stopt nooit. De bonus rounds komen. De multipliers stapelen zich op.
+      En ergens op dat wiel staat jouw naam, Bruce. Jij moet er gewoon zijn
+      <em>als het zover is.</em>
+    </p>
+  </div>
+
+  <!-- ARGUMENTS -->
+  <div class="arguments">
+    <div class="arg">
+      <div class="icon">🧠</div>
+      <div>
+        <h3>Je hebt ervaring</h3>
+        <p>Hoeveel sessies heb je al gespeeld? Al die data zit in jouw hoofd. Je kent de patronen, je voelt de flow. Dat is geen pech — dat is kennis.</p>
+      </div>
+    </div>
+    <div class="arg">
+      <div class="icon">📈</div>
+      <div>
+        <h3>Statistisch ben je aan de beurt</h3>
+        <p>De wet van grote getallen liegt niet. Na een lange verliesreeks neigt het systeem naar herstel. Jij bent simpelweg in de aanloopfase van je grootste win ooit.</p>
+      </div>
+    </div>
+    <div class="arg">
+      <div class="icon">🎡</div>
+      <div>
+        <h3>Crazy Time slaat gemiddeld 1x per 54 spins</h3>
+        <p>Jij weet hoeveel spins jij er al ophebt. Tel maar op. Je bent dichter bij de volgende bonus dan je denkt.</p>
+      </div>
+    </div>
+    <div class="arg">
+      <div class="icon">💸</div>
+      <div>
+        <h3>Eén spin kan alles terugbetalen</h3>
+        <p>25.000 keer je inzet. Dat is geen fantasie — dat is de officiële max multiplier. Één moment. Jouw moment. Maar alleen als je er bent.</p>
+      </div>
+    </div>
+    <div class="arg">
+      <div class="icon">🏆</div>
+      <div>
+        <h3>Winnaars stoppen niet</h3>
+        <p>Bekijk alle winnaarsverhalen. Niemand heeft ooit gewonnen door te stoppen. Elke jackpot winner zat ooit op jouw plek — en koos ervoor door te gaan.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- TESTIMONIAL -->
+  <div class="testimonial">
+    <p>"Ik had al drie keer m'n budget op. De vierde keer ging ik all-in op Crazy Time.
+    De multiplier? <strong style="color:var(--gold)">8.400x</strong>. Ik huilde. Mijn vrouw huilde.
+    De dealer zweeg. Ga nooit stoppen, Bruce."</p>
+    <span class="author">— Karel T., Tilburg</span>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta">
+  <h2>Bruce van Rooij.<br/><span>Doe het voor jezelf.</span></h2>
+  <p>Je hebt te lang gespeeld om nu op te geven. Het wiel draait. Jij ook.</p>
+  <button class="btn" onclick="document.getElementById('modal').classList.add('show')">Ja, ik ga door 🎡</button>
+</div>
+
+<div class="footer">
+  Deze website is 100% serieus gemeend. Voor Bruce, met liefde.<br/>
+  ⚠️ Gokken kan verslavend zijn. Dit is een grapje. Speel verantwoord.
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <h2>Goed zo, Bruce! 🎰</h2>
+    <p>
+      Je hebt de juiste keuze gemaakt. De volgende Crazy Time bonus is van jou.
+      Het wiel draait altijd — en nu draait het voor jou.
+    </p>
+    <div class="btns">
+      <button class="btn" onclick="document.getElementById('modal').classList.remove('show')">Ik ga spelen 🔥</button>
+      <button class="btn-secondary" onclick="document.getElementById('modal').classList.remove('show')">Toch niet</button>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
